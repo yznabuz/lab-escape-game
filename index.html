@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مهمة الهروب من المختبر - عالم الفقاريات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--lab-bg:#070d19;--lab-panel:#0f172a;--lab-accent:#10b981;--lab-glow:rgba(16,185,129,.35)}
+body{font-family:'Cairo','Tajawal',sans-serif;background-color:var(--lab-bg);color:#f8fafc;min-height:100vh;overflow-x:hidden;position:relative}
+.lab-environment{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(16,185,129,.14) 0%,transparent 60%),radial-gradient(ellipse at 15% 85%,rgba(56,189,248,.12) 0%,transparent 55%),linear-gradient(180deg,#060b14 0%,#0b1324 65%,#070c16 100%)}
+.lab-tiles{position:absolute;top:0;right:0;bottom:0;left:0;background-image:linear-gradient(rgba(148,163,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.04) 1px,transparent 1px);background-size:48px 48px}
+@keyframes riseBubble{0%{transform:translateY(0) scale(.8);opacity:0}30%{opacity:.7}100%{transform:translateY(-90px) scale(1.2);opacity:0}}
+.bubble-1{animation:riseBubble 3.2s infinite ease-in}
+.bubble-2{animation:riseBubble 4.1s infinite ease-in 1.1s}
+.bubble-3{animation:riseBubble 2.8s infinite ease-in .5s}
+@keyframes scanLine{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(38px);opacity:.9}}
+.monitor-scan{animation:scanLine 3s infinite ease-in-out}
+.lab-door-panel{transition:transform 1.2s cubic-bezier(.22,1,.36,1),opacity .4s ease;will-change:transform}
+.door-open-left{transform:translate3d(-105%,0,0)!important}
+.door-open-right{transform:translate3d(105%,0,0)!important}
+.doors-fade-out{opacity:0!important;pointer-events:none!important}
+.lab-card{background:rgba(13,21,38,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(56,189,248,.28);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
+.glow-emerald{box-shadow:0 0 20px rgba(16,185,129,.4)}
+.glow-amber{box-shadow:0 0 20px rgba(245,158,11,.4)}
+.glow-cyan{box-shadow:0 0 20px rgba(6,182,212,.4)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.animate-float{animation:float 3.5s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(16,185,129,.3)}50%{box-shadow:0 0 26px rgba(16,185,129,.7)}}
+.pulse-active{animation:pulseGlow 2s infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.animate-shake{animation:shake .45s ease-in-out}
+@keyframes popIn{0%{opacity:0;transform:scale(.92) translateY(12px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.animate-pop{animation:popIn .4s cubic-bezier(.16,1,.3,1) forwards}
+.lab-btn{transition:all .2s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.lab-btn:active:not(:disabled){transform:scale(.96)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#0b1120}
+::-webkit-scrollbar-thumb{background:#1e293b;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#334155}
+@media print{body{background:#fff!important;color:#000!important}.no-print,.lab-environment{display:none!important}#certificate-card{border:4px solid #059669!important;background:#f8fafc!important;color:#0f172a!important;box-shadow:none!important}#certificate-card *{color:#0f172a!important}}
+</style>
+</head>
+<body class="flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+<div class="lab-environment no-print" aria-hidden="true">
+<div class="lab-tiles"></div>
+<div class="w-full flex justify-around px-8 pt-2 opacity-60">
+<div class="w-48 sm:w-72 h-2 rounded-full bg-cyan-300/40 shadow-[0_8px_40px_rgba(34,211,238,0.45)]"></div>
+<div class="hidden md:block w-72 h-2 rounded-full bg-emerald-300/40 shadow-[0_8px_40px_rgba(16,185,129,0.45)]"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="benchGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/><stop offset="100%" stop-color="#090f1d" stop-opacity="0.98"/></linearGradient>
+<linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.06"/></linearGradient>
+<linearGradient id="liquidEmerald" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#059669" stop-opacity="0.9"/></linearGradient>
+<linearGradient id="liquidCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.88"/></linearGradient>
+<linearGradient id="liquidAmber" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.7"/><stop offset="100%" stop-color="#d97706" stop-opacity="0.88"/></linearGradient>
+</defs>
+<g transform="translate(55, 110)" opacity="0.55">
+<rect x="0" y="0" width="210" height="125" rx="12" fill="#091326" stroke="#38bdf8" stroke-width="2"/>
+<rect x="10" y="10" width="190" height="88" rx="6" fill="#040914"/>
+<path d="M 20 55 Q 45 20, 70 55 T 120 55 T 170 55" fill="none" stroke="#10b981" stroke-width="2.5"/>
+<path d="M 20 55 Q 45 90, 70 55 T 120 55 T 170 55" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+<line class="monitor-scan" x1="15" y1="25" x2="195" y2="25" stroke="#34d399" stroke-width="1.5"/>
+<circle cx="25" cy="110" r="4" fill="#10b981"/>
+<rect x="38" y="107" width="65" height="6" rx="3" fill="#1e293b"/>
+</g>
+<g transform="translate(1160, 120)" opacity="0.6">
+<rect x="0" y="95" width="230" height="8" rx="4" fill="#334155"/>
+<rect x="20" y="30" width="44" height="65" rx="8" fill="url(#glassGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+<rect x="18" y="24" width="48" height="8" rx="3" fill="#475569"/>
+<circle cx="42" cy="65" r="11" fill="#34d399" opacity="0.5"/>
+<rect x="85" y="20" width="50" height="75" rx="8" fill="url(#glassGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+<rect x="82" y="14" width="56" height="8" rx="3" fill="#475569"/>
+<path d="M 100 65 Q 110 45, 120 65 Q 110 80, 100 65" fill="#38bdf8" opacity="0.55"/>
+<rect x="155" y="35" width="44" height="60" rx="8" fill="url(#glassGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+<rect x="153" y="29" width="48" height="8" rx="3" fill="#475569"/>
+<ellipse cx="177" cy="68" rx="9" ry="14" fill="#fbbf24" opacity="0.5"/>
+</g>
+<g transform="translate(0, 725)">
+<rect x="-20" y="25" width="1480" height="22" rx="6" fill="#334155" stroke="#475569" stroke-width="1.5"/>
+<rect x="-20" y="47" width="1480" height="150" fill="url(#benchGrad)"/>
+<rect x="90" y="65" width="280" height="90" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+<rect x="195" y="82" width="70" height="8" rx="4" fill="#475569"/>
+<rect x="1070" y="65" width="280" height="90" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+<rect x="1175" y="82" width="70" height="8" rx="4" fill="#475569"/>
+<g transform="translate(115, -135)">
+<rect x="15" y="142" width="110" height="18" rx="6" fill="#475569"/>
+<rect x="30" y="130" width="80" height="14" rx="4" fill="#64748b"/>
+<path d="M 85 132 C 115 110, 115 55, 80 35" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+<rect x="32" y="95" width="62" height="8" rx="2" fill="#1e293b"/>
+<rect x="44" y="91" width="36" height="4" fill="#38bdf8" opacity="0.8"/>
+<rect x="52" y="12" width="18" height="42" rx="4" transform="rotate(-22 60 30)" fill="#cbd5e1"/>
+<rect x="48" y="4" width="22" height="10" rx="2" transform="rotate(-22 60 30)" fill="#0f172a"/>
+<rect x="56" y="62" width="14" height="22" rx="2" fill="#334155"/>
+</g>
+<g transform="translate(265, -75)">
+<rect x="0" y="85" width="120" height="15" rx="4" fill="#475569"/>
+<rect x="5" y="35" width="110" height="8" rx="3" fill="#64748b"/>
+<rect x="10" y="35" width="6" height="55" fill="#475569"/>
+<rect x="104" y="35" width="6" height="55" fill="#475569"/>
+<rect x="22" y="10" width="16" height="75" rx="8" fill="url(#glassGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+<rect x="24" y="42" width="12" height="41" rx="6" fill="url(#liquidEmerald)"/>
+<rect x="52" y="10" width="16" height="75" rx="8" fill="url(#glassGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+<rect x="54" y="34" width="12" height="49" rx="6" fill="url(#liquidCyan)"/>
+<rect x="82" y="10" width="16" height="75" rx="8" fill="url(#glassGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+<rect x="84" y="48" width="12" height="35" rx="6" fill="url(#liquidAmber)"/>
+</g>
+<g transform="translate(1080, -105)">
+<path d="M 48 15 L 48 45 L 18 118 Q 14 128, 26 128 L 94 128 Q 106 128, 102 118 L 72 45 L 72 15 Z" fill="url(#glassGrad)" stroke="#7dd3fc" stroke-width="2"/>
+<path d="M 32 84 L 21 116 Q 18 125, 28 125 L 92 125 Q 102 125, 99 116 L 88 84 Z" fill="url(#liquidEmerald)"/>
+<rect x="44" y="10" width="32" height="7" rx="3" fill="#94a3b8"/>
+<circle class="bubble-1" cx="50" cy="112" r="4" fill="#a7f3d0"/>
+<circle class="bubble-2" cx="68" cy="115" r="3" fill="#a7f3d0"/>
+<circle class="bubble-3" cx="58" cy="108" r="3.5" fill="#a7f3d0"/>
+<g transform="translate(125, 32)">
+<rect x="0" y="10" width="76" height="88" rx="8" fill="url(#glassGrad)" stroke="#bae6fd" stroke-width="2"/>
+<rect x="3" y="42" width="70" height="53" rx="6" fill="url(#liquidCyan)"/>
+<line x1="12" y1="32" x2="26" y2="32" stroke="#e0f2fe" stroke-width="1.5" opacity="0.6"/>
+<line x1="12" y1="52" x2="32" y2="52" stroke="#e0f2fe" stroke-width="1.5" opacity="0.6"/>
+<line x1="12" y1="72" x2="26" y2="72" stroke="#e0f2fe" stroke-width="1.5" opacity="0.6"/>
+</g>
+</g>
+</g>
+</svg>
+</div>
+
+<header class="w-full border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-40 no-print">
+<div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg glow-emerald text-2xl">🔬</div>
+<div>
+<h1 class="text-lg sm:text-xl font-extrabold text-white tracking-wide flex items-center gap-2">مهمة الهروب من المختبر <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">الفقاريات</span></h1>
+<p class="text-xs text-slate-400">المهارة: التعاون وحل المشكلات العلمية</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<div id="timer-box" class="hidden items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl text-sm font-bold text-cyan-300"><span>⏱️</span><span id="timer-display" dir="ltr">00:00</span></div>
+<div id="score-box" class="hidden items-center gap-1.5 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl text-sm font-bold text-amber-300"><span>⭐</span><span id="score-display">0</span></div>
+<button id="sound-toggle" onclick="toggleSound()" title="تشغيل / كتم المؤثرات الصوتية" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-colors cursor-pointer"><span id="sound-icon" class="text-lg">🔊</span></button>
+</div>
+</div>
+</header>
+
+<main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 flex flex-col justify-center">
+
+<section id="screen-welcome" class="lab-card rounded-3xl p-6 sm:p-10 text-center animate-pop relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-tr from-slate-800 to-slate-900 border-2 border-emerald-500/50 shadow-2xl mb-6 animate-float text-5xl">🔍</div>
+<div class="inline-block px-4 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-bold mb-3">⚠️ تنبيه أمني: أبواب مختبر الأحياء مغلقة إلكترونياً!</div>
+<h2 class="text-2xl sm:text-4xl font-black text-white mb-4 leading-tight">أهلاً بكِ أيتها الباحثة الذكية في <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-cyan-300">مهمة الهروب من المختبر</span></h2>
+<p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">لفتح بوابة الخروج والنجاح في المهمة، عليكِ اجتياز <strong class="text-emerald-400">أربع محطات علمية</strong> متتالية. في كل محطة لغزٌ حول إحدى مجموعات <strong class="text-cyan-300">الفقاريات</strong>؛ ولن يُفتح قفل المحطة التالية إلا بعد حل اللغز العلمي بنجاح!</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-8 text-right">
+<div class="bg-slate-900/80 border border-slate-700/70 p-3.5 rounded-2xl flex flex-col items-center text-center"><span class="text-2xl mb-1">🦁</span><span class="text-xs text-slate-400">المحطة 1</span><span class="font-bold text-sm text-emerald-300">الثدييات</span></div>
+<div class="bg-slate-900/80 border border-slate-700/70 p-3.5 rounded-2xl flex flex-col items-center text-center"><span class="text-2xl mb-1">🦅🐢</span><span class="text-xs text-slate-400">المحطة 2</span><span class="font-bold text-sm text-cyan-300">الطيور والزواحف</span></div>
+<div class="bg-slate-900/80 border border-slate-700/70 p-3.5 rounded-2xl flex flex-col items-center text-center"><span class="text-2xl mb-1">🐸</span><span class="text-xs text-slate-400">المحطة 3</span><span class="font-bold text-sm text-amber-300">البرمائيات</span></div>
+<div class="bg-slate-900/80 border border-slate-700/70 p-3.5 rounded-2xl flex flex-col items-center text-center"><span class="text-2xl mb-1">🦈</span><span class="text-xs text-slate-400">المحطة 4</span><span class="font-bold text-sm text-purple-300">الأسماك</span></div>
+</div>
+<div class="max-w-md mx-auto mb-6">
+<label for="student-name" class="block text-sm font-bold text-slate-300 mb-2 text-right">اسم الطالبة أو اسم المجموعة البحثية (لإصدار الشهادة):</label>
+<input type="text" id="student-name" placeholder="مثال: سارة العتيبي / مجموعة الإبداع" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20 text-white placeholder-slate-500 text-base outline-none transition-all">
+</div>
+<button onclick="startGame()" class="lab-btn w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-lg sm:text-xl shadow-xl glow-emerald flex items-center justify-center gap-3 mx-auto cursor-pointer"><span>ابدئي مهمة الهروب الآن</span><span class="text-2xl">🚀</span></button>
+</section>
+
+<section id="screen-game" class="hidden flex-col gap-6">
+<div class="lab-card rounded-2xl p-4 sm:p-5">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs sm:text-sm font-bold text-slate-300 flex items-center gap-1.5"><span>🗺️</span> خريطة التقدم في المختبر:</span>
+<span id="progress-text" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">المحطة 1 من 4</span>
+</div>
+<div class="grid grid-cols-4 gap-2 sm:gap-4 relative">
+<div id="tracker-1" class="flex flex-col items-center p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/15 transition-all"><div class="flex items-center gap-1 text-lg sm:text-xl mb-1"><span id="lock-icon-1">🔓</span><span>🦁</span></div><span class="text-xs sm:text-sm font-bold text-white text-center">1. الثدييات</span></div>
+<div id="tracker-2" class="flex flex-col items-center p-2.5 rounded-xl border border-slate-700 bg-slate-900/70 opacity-60 transition-all"><div class="flex items-center gap-1 text-lg sm:text-xl mb-1"><span id="lock-icon-2">🔒</span><span>🦅</span></div><span class="text-xs sm:text-sm font-bold text-slate-300 text-center">2. الطيور والزواحف</span></div>
+<div id="tracker-3" class="flex flex-col items-center p-2.5 rounded-xl border border-slate-700 bg-slate-900/70 opacity-60 transition-all"><div class="flex items-center gap-1 text-lg sm:text-xl mb-1"><span id="lock-icon-3">🔒</span><span>🐸</span></div><span class="text-xs sm:text-sm font-bold text-slate-300 text-center">3. البرمائيات</span></div>
+<div id="tracker-4" class="flex flex-col items-center p-2.5 rounded-xl border border-slate-700 bg-slate-900/70 opacity-60 transition-all"><div class="flex items-center gap-1 text-lg sm:text-xl mb-1"><span id="lock-icon-4">🔒</span><span>🦈</span></div><span class="text-xs sm:text-sm font-bold text-slate-300 text-center">4. الأسماك</span></div>
+</div>
+</div>
+<div id="station-container" class="lab-card rounded-3xl p-5 sm:p-8 animate-pop"></div>
+</section>
+
+<section id="screen-victory" class="hidden relative">
+<div id="lab-doors-overlay" class="fixed inset-0 z-50 flex overflow-hidden no-print" style="direction: ltr;">
+<div id="door-left" class="lab-door-panel w-1/2 h-full bg-gradient-to-l from-slate-800 via-slate-900 to-slate-950 border-r-4 border-emerald-400 flex items-center justify-end p-6 shadow-2xl"><div class="text-right opacity-90" dir="rtl"><div class="text-xs font-mono text-emerald-400">SECTOR 04 // EXIT</div><div class="text-xl sm:text-2xl font-black text-slate-200">بوابة المختبر</div></div></div>
+<div id="door-right" class="lab-door-panel w-1/2 h-full bg-gradient-to-r from-slate-800 via-slate-900 to-slate-950 border-l-4 border-emerald-400 flex items-center justify-start p-6 shadow-2xl"><div class="text-right opacity-90" dir="rtl"><div class="text-xs font-mono text-emerald-400">STATUS: UNLOCKED</div><div class="text-xl sm:text-2xl font-black text-emerald-300">تم فتح القفل 🔓</div></div></div>
+<button onclick="dismissLabDoors()" class="absolute bottom-6 left-1/2 -translate-x-1/2 px-5 py-2.5 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-emerald-400/60 text-emerald-300 text-xs sm:text-sm font-bold shadow-xl cursor-pointer" dir="rtl">عرض شهادة الإنجاز ⬅️</button>
+</div>
+<div id="certificate-card" class="lab-card rounded-3xl p-6 sm:p-10 text-center border-2 border-emerald-400/70 relative overflow-hidden animate-pop">
+<div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-400 via-amber-300 to-cyan-400"></div>
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-extrabold mb-4"><span>🚪✨</span><span>انفتحت أبواب مختبر العلوم بنجاح!</span></div>
+<div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-5xl shadow-2xl glow-amber mb-4 animate-bounce mx-auto block">🏆</div>
+<h2 class="text-2xl sm:text-4xl font-black text-white mb-2">مبارك الهروب من المختبر!</h2>
+<p class="text-slate-300 text-base sm:text-lg mb-6">تمنح إدارة مختبر العلوم وسام التميز العلمي لـ:</p>
+<div class="max-w-lg mx-auto bg-slate-950/80 border border-amber-400/40 rounded-2xl py-4 px-6 mb-6">
+<p id="cert-student-name" class="text-2xl sm:text-3xl font-black text-amber-300">الباحثة المتميزة</p>
+<p class="text-sm text-emerald-400 font-bold mt-1">🏅 لقب: عالمة الفقاريات المتميزة</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+<div class="bg-slate-900/90 border border-slate-700/80 p-4 rounded-2xl"><div class="text-2xl mb-1">⏱️</div><div class="text-xs text-slate-400">زمن الهروب</div><div id="cert-time" class="text-xl font-black text-cyan-300" dir="ltr">00:00</div></div>
+<div class="bg-slate-900/90 border border-slate-700/80 p-4 rounded-2xl"><div class="text-2xl mb-1">⭐</div><div class="text-xs text-slate-400">مجموع النقاط</div><div id="cert-score" class="text-xl font-black text-amber-300">400 نقطة</div></div>
+<div class="bg-slate-900/90 border border-slate-700/80 p-4 rounded-2xl"><div class="text-2xl mb-1">🔓</div><div class="text-xs text-slate-400">المحطات المنجزة</div><div class="text-xl font-black text-emerald-400">4 / 4 محطات</div></div>
+</div>
+<p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">أثبتِّ قدرتكِ الفائقة في التفكير الناقد، والتعاون وحل المشكلات، والتمييز بين خصائص الثدييات، والطيور، والزواحف، والبرمائيات، والأسماك.</p>
+<div class="flex flex-wrap items-center justify-center gap-4 no-print">
+<button onclick="window.print()" class="lab-btn px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold flex items-center gap-2 cursor-pointer"><span>🖨️</span><span>طباعة / حفظ الشهادة</span></button>
+<button onclick="resetGame()" class="lab-btn px-8 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black flex items-center gap-2 shadow-lg glow-emerald cursor-pointer"><span>🔄</span><span>إعادة المهمة لطالبة أخرى</span></button>
+</div>
+</div>
+</section>
+</main>
+
+<div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+<div id="feedback-box" class="lab-card max-w-md w-full rounded-3xl p-6 text-center border-2 animate-pop">
+<div id="feedback-icon" class="text-5xl mb-3">🎉</div>
+<h3 id="feedback-title" class="text-xl sm:text-2xl font-black mb-2 text-white">أحسنتِ!</h3>
+<p id="feedback-message" class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed"></p>
+<button id="feedback-btn" onclick="closeFeedbackModal()" class="lab-btn w-full py-3.5 rounded-2xl font-black text-base cursor-pointer">متابعة</button>
+</div>
+</div>
+
+<footer class="w-full py-4 text-center text-xs text-slate-500 border-t border-slate-900 no-print">مختبر العلوم التفاعلي • درس الفقاريات • صُمم لتعزيز مهارة التعاون وحل المشكلات</footer>
+
+<script>
+let soundEnabled=true,audioCtx=null;
+function initAudio(){if(!audioCtx){const A=window.AudioContext||window.webkitAudioContext;if(A)audioCtx=new A()}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume()}
+function toggleSound(){soundEnabled=!soundEnabled;document.getElementById('sound-icon').textContent=soundEnabled?'🔊':'🔇';if(soundEnabled){initAudio();playClickSound()}}
+function playTone(freq,type,duration,delay=0,vol=0.15){if(!soundEnabled)return;initAudio();if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime+delay);gain.gain.setValueAtTime(vol,audioCtx.currentTime+delay);gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+delay+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+delay);osc.stop(audioCtx.currentTime+delay+duration)}
+function playClickSound(){playTone(620,'sine',0.08,0,0.1)}
+function playKeypadBeep(){playTone(880,'triangle',0.09,0,0.12)}
+function playErrorSound(){playTone(220,'sawtooth',0.18,0,0.15);playTone(175,'sawtooth',0.25,0.14,0.15)}
+function playUnlockSound(){playTone(523.25,'sine',0.15,0,0.18);playTone(659.25,'sine',0.15,0.12,0.18);playTone(783.99,'sine',0.15,0.24,0.18);playTone(1046.50,'sine',0.35,0.36,0.2)}
+function playVictoryFanfare(){const n=[523.25,659.25,783.99,1046.50,783.99,1046.50],t=[0,0.15,0.3,0.45,0.65,0.8],d=[0.14,0.14,0.14,0.18,0.14,0.5];n.forEach((x,i)=>playTone(x,'triangle',d[i],t[i],0.22))}
+
+const gameState={studentName:'',currentStation:1,score:0,secondsElapsed:0,timerInterval:null,hintsUsed:{1:false,2:false,3:false,4:false},s1SelectedCards:new Set(),s2Assignments:{},s3Order:[],s4Code:''};
+
+function formatTime(s){return `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`}
+function startTimer(){clearInterval(gameState.timerInterval);gameState.timerInterval=setInterval(()=>{gameState.secondsElapsed++;document.getElementById('timer-display').textContent=formatTime(gameState.secondsElapsed)},1000)}
+function updateScore(p){gameState.score=Math.max(0,gameState.score+p);document.getElementById('score-display').textContent=gameState.score}
+
+function startGame(){
+initAudio();playClickSound();
+const nameInput=document.getElementById('student-name').value.trim();
+gameState.studentName=nameInput||'الباحثة العلمية المتميزة';
+gameState.currentStation=1;gameState.score=0;gameState.secondsElapsed=0;
+gameState.hintsUsed={1:false,2:false,3:false,4:false};
+gameState.s1SelectedCards.clear();gameState.s2Assignments={};gameState.s3Order=[];gameState.s4Code='';
+document.getElementById('score-display').textContent='0';
+document.getElementById('timer-display').textContent='00:00';
+document.getElementById('timer-box').classList.remove('hidden');document.getElementById('timer-box').classList.add('flex');
+document.getElementById('score-box').classList.remove('hidden');document.getElementById('score-box').classList.add('flex');
+document.getElementById('screen-welcome').classList.add('hidden');
+document.getElementById('screen-victory').classList.add('hidden');
+document.getElementById('screen-game').classList.remove('hidden');document.getElementById('screen-game').classList.add('flex');
+startTimer();updateProgressTracker();renderStation(1)}
+
+function resetGame(){
+playClickSound();clearInterval(gameState.timerInterval);
+document.getElementById('timer-box').classList.add('hidden');document.getElementById('timer-box').classList.remove('flex');
+document.getElementById('score-box').classList.add('hidden');document.getElementById('score-box').classList.remove('flex');
+document.getElementById('screen-victory').classList.add('hidden');document.getElementById('screen-game').classList.add('hidden');document.getElementById('screen-welcome').classList.remove('hidden');
+const o=document.getElementById('lab-doors-overlay'),l=document.getElementById('door-left'),r=document.getElementById('door-right');
+if(o&&l&&r){o.style.display='flex';o.classList.remove('doors-fade-out');l.classList.remove('door-open-left');r.classList.remove('door-open-right')}}
+
+let doorsTimeout=null;
+function triggerLabDoorsOpen(){
+const o=document.getElementById('lab-doors-overlay'),l=document.getElementById('door-left'),r=document.getElementById('door-right');
+if(!o||!l||!r)return;
+clearTimeout(doorsTimeout);o.style.display='flex';o.classList.remove('doors-fade-out');l.classList.remove('door-open-left');r.classList.remove('door-open-right');
+requestAnimationFrame(()=>{requestAnimationFrame(()=>{l.classList.add('door-open-left');r.classList.add('door-open-right')})});
+doorsTimeout=setTimeout(()=>{dismissLabDoors()},1300)}
+function dismissLabDoors(){clearTimeout(doorsTimeout);const o=document.getElementById('lab-doors-overlay');if(o){o.classList.add('doors-fade-out');o.style.display='none'}}
+
+let modalCallback=null;
+function showFeedbackModal({type,title,message,btnText,onConfirm}){
+const modal=document.getElementById('feedback-modal'),box=document.getElementById('feedback-box'),icon=document.getElementById('feedback-icon'),titleEl=document.getElementById('feedback-title'),msgEl=document.getElementById('feedback-message'),btn=document.getElementById('feedback-btn');
+modalCallback=onConfirm||null;
+if(type==='success'){box.className='lab-card max-w-md w-full rounded-3xl p-6 text-center border-2 border-emerald-400 glow-emerald animate-pop';icon.textContent='🔓';titleEl.className='text-xl sm:text-2xl font-black mb-2 text-emerald-300';btn.className='lab-btn w-full py-3.5 rounded-2xl font-black text-base bg-gradient-to-l from-emerald-500 to-teal-600 text-slate-950 cursor-pointer'}
+else if(type==='hint'){box.className='lab-card max-w-md w-full rounded-3xl p-6 text-center border-2 border-amber-400 glow-amber animate-pop';icon.textContent='💡';titleEl.className='text-xl sm:text-2xl font-black mb-2 text-amber-300';btn.className='lab-btn w-full py-3.5 rounded-2xl font-black text-base bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer'}
+else{box.className='lab-card max-w-md w-full rounded-3xl p-6 text-center border-2 border-rose-500 animate-shake';icon.textContent='⚠️';titleEl.className='text-xl sm:text-2xl font-black mb-2 text-rose-400';btn.className='lab-btn w-full py-3.5 rounded-2xl font-black text-base bg-rose-500 hover:bg-rose-400 text-white cursor-pointer'}
+titleEl.textContent=title;msgEl.innerHTML=message;btn.textContent=btnText||'حسناً';
+modal.classList.remove('hidden');modal.classList.add('flex')}
+function closeFeedbackModal(){playClickSound();const m=document.getElementById('feedback-modal');m.classList.add('hidden');m.classList.remove('flex');if(modalCallback){const cb=modalCallback;modalCallback=null;cb()}}
+
+function updateProgressTracker(){
+document.getElementById('progress-text').textContent=`المحطة ${gameState.currentStation} من 4`;
+for(let i=1;i<=4;i++){
+const card=document.getElementById(`tracker-${i}`),lock=document.getElementById(`lock-icon-${i}`);
+if(i<gameState.currentStation){card.className='flex flex-col items-center p-2.5 rounded-xl border-2 border-emerald-500/80 bg-emerald-950/50 transition-all';lock.textContent='✅'}
+else if(i===gameState.currentStation){card.className='flex flex-col items-center p-2.5 rounded-xl border-2 border-cyan-400 bg-cyan-500/15 pulse-active transition-all';lock.textContent='🔓'}
+else{card.className='flex flex-col items-center p-2.5 rounded-xl border border-slate-700 bg-slate-900/70 opacity-55 transition-all';lock.textContent='🔒'}}}
+
+function showHint(n){
+playClickSound();
+const hints={
+1:'تذكري أيتها الباحثة: <strong>الثدييات</strong> فقاريات ثابتة درجة الحرارة، يغطي جسمها الشعر أو الفرو، وترضع صغارها الحليب. انتبهي! <strong>الخفاش</strong> (يطير) و<strong>الحوت</strong> (يعيش في الماء) كلاهما من الثدييات!',
+2:'تلميح للمقارنة: <strong>الطيور</strong> ثابتة درجة الحرارة ولها ريش وعظام مجوفة خفيفة، بينما <strong>الزواحف</strong> متغيرة درجة الحرارة ويغطي جلدها الجاف حراشف صلبة.',
+3:'تأملي رحلة حياة البرمائيات (التحول): تبدأ حياتها في الماء من <strong>البيضة</strong>، ثم تفقس <strong>أبو ذنيبة</strong> يتنفس بالخياشيم، ثم تنمو له أطراف ويتحول إلى <strong>ضفدع بالغ</strong> يتنفس بالرئتين والجلد الرطب!',
+4:'اجمعي الأرقام الثلاثة بالترتيب: <br>1️⃣ عدد طوائف الأسماك الرئيسية (لافكية، غضروفية، عظمية = <strong>3</strong>).<br>2️⃣ عضو التنفس في الأسماك (الخياشيم رقم <strong>2</strong>).<br>3️⃣ الأسماك هي المجموعة رقم (<strong>1</strong>) من حيث الكثرة في الفقاريات!'};
+if(!gameState.hintsUsed[n])gameState.hintsUsed[n]=true;
+showFeedbackModal({type:'hint',title:`تلميح علمي - المحطة ${n}`,message:hints[n],btnText:'فهمت، سأحل اللغز!'})}
+
+function renderStation(n){
+const c=document.getElementById('station-container');
+c.classList.remove('animate-pop');void c.offsetWidth;c.classList.add('animate-pop');
+if(n===1)renderStation1(c);else if(n===2)renderStation2(c);else if(n===3)renderStation3(c);else if(n===4)renderStation4(c)}
+
+const station1Items=[
+{id:'c1',text:'يغطي جسمها الشعر أو الفرو',icon:'🧥',correct:true},
+{id:'c2',text:'تتنفس بالخياشيم طوال حياتها',icon:'🫧',correct:false},
+{id:'c3',text:'ترضع صغارها الحليب من الغدد اللبنية',icon:'🍼',correct:true},
+{id:'c4',text:'الخفاش والحوت ينتميان إلى هذه المجموعة',icon:'🦇',correct:true},
+{id:'c5',text:'متغيرة درجة الحرارة وجلدها مغطى بحراشف جافة',icon:'🦎',correct:false},
+{id:'c6',text:'ثابتة درجة الحرارة (ذوات الدم الحار)',icon:'🌡️',correct:true}];
+
+function renderStation1(container){
+container.innerHTML=`
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4 mb-6">
+<div class="flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl">🦁</span><div><span class="text-xs font-bold text-emerald-400">المحطة الأولى • القفل الرقمي الأول</span><h3 class="text-xl sm:text-2xl font-black text-white">لغز عالم الثدييات</h3></div></div>
+<button onclick="showHint(1)" class="lab-btn px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"><span>💡</span><span>تلميح علمي</span></button>
+</div>
+<div class="bg-slate-950/70 border-r-4 border-emerald-400 p-4 rounded-2xl mb-6"><p class="text-slate-200 text-sm sm:text-base leading-relaxed"><strong class="text-emerald-300">📜 رسالة المختبر:</strong> «أنا مجموعة من الفقاريات أعيش في اليابسة والماء وحتى في السماء! لفتح قفل المحطة الأولى، حددي <strong>البطاقات الأربع الصحيحة فقط</strong> التي تصف خصائصي وأمثلتي بدقة.»</p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6" id="s1-cards-grid">
+${station1Items.map(item=>{const sel=gameState.s1SelectedCards.has(item.id);return `
+<button onclick="toggleS1Card('${item.id}')" id="btn-${item.id}" class="lab-btn p-4 rounded-2xl border-2 text-right flex items-center gap-3.5 cursor-pointer ${sel?'border-emerald-400 bg-emerald-500/20 text-white shadow-lg':'border-slate-700/80 bg-slate-900/70 hover:border-slate-500 text-slate-200'}">
+<span class="text-2xl shrink-0">${item.icon}</span><span class="font-bold text-sm sm:text-base flex-grow">${item.text}</span>
+<span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${sel?'bg-emerald-400 border-emerald-400 text-slate-950':'border-slate-500 text-transparent'}">✓</span></button>`}).join('')}
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+<span class="text-xs sm:text-sm text-slate-400">البطاقات المختارة حالياً: <strong id="s1-count" class="text-emerald-300">${gameState.s1SelectedCards.size}</strong> من 4</span>
+<button onclick="checkStation1()" class="lab-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-base shadow-lg glow-emerald flex items-center justify-center gap-2 cursor-pointer"><span>🔐</span><span>فحص البطاقات وفتح القفل</span></button>
+</div>`}
+
+function toggleS1Card(id){playClickSound();if(gameState.s1SelectedCards.has(id))gameState.s1SelectedCards.delete(id);else gameState.s1SelectedCards.add(id);renderStation1(document.getElementById('station-container'))}
+
+function checkStation1(){
+const correctIds=station1Items.filter(i=>i.correct).map(i=>i.id),selected=Array.from(gameState.s1SelectedCards);
+const ok=selected.length===correctIds.length&&correctIds.every(id=>gameState.s1SelectedCards.has(id));
+if(ok){playUnlockSound();const pts=gameState.hintsUsed[1]?80:100;updateScore(pts);
+showFeedbackModal({type:'success',title:'تم فتح قفل الثدييات بنجاح!',message:`رائع يا <strong>${gameState.studentName}</strong>! لقد تعرفتِ على خصائص الثدييات بدقة (الشعر، إرضاع الصغار، ثبات درجة الحرارة، وأن الخفاش والحوت من الثدييات).<br><span class="text-emerald-300 font-bold mt-2 inline-block">+${pts} نقطة علمية!</span>`,btnText:'الانتقال إلى المحطة الثانية ⬅️',onConfirm:()=>{gameState.currentStation=2;updateProgressTracker();renderStation(2)}})}
+else{playErrorSound();let h='اختياراتكِ غير مكتملة أو تحتوي على صفة لا تنتمي للثدييات.';if(selected.length!==4)h=`لقد اخترتِ <strong>${selected.length}</strong> بطاقات. المطلوب اختيار <strong>4 بطاقات صحيحة</strong> فقط!`;
+showFeedbackModal({type:'error',title:'القفل لا يزال مغلقاً!',message:`${h}<br>راجعي البطاقات بعناية أو استخدمي التلميح العلمي.`,btnText:'حاولي مرة أخرى'})}}
+
+const station2Items=[
+{id:'b1',label:'يغطي جسمها الريش ولها عظام مجوفة خفيفة',target:'birds'},
+{id:'r1',label:'يغطي جسمها جلد جاف ذو حراشف صلبة',target:'reptiles'},
+{id:'b2',label:'ثابتة درجة الحرارة وتحتضن بيضها',target:'birds'},
+{id:'r2',label:'متغيرة درجة الحرارة (مثل السلحفاة والتمساح)',target:'reptiles'}];
+
+function renderStation2(container){
+container.innerHTML=`
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4 mb-6">
+<div class="flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-2xl">🦅🐢</span><div><span class="text-xs font-bold text-cyan-400">المحطة الثانية • مختبر التصنيف المقارن</span><h3 class="text-xl sm:text-2xl font-black text-white">لغز الطيور والزواحف</h3></div></div>
+<button onclick="showHint(2)" class="lab-btn px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"><span>💡</span><span>تلميح علمي</span></button>
+</div>
+<div class="bg-slate-950/70 border-r-4 border-cyan-400 p-4 rounded-2xl mb-6"><p class="text-slate-200 text-sm sm:text-base leading-relaxed"><strong class="text-cyan-300">📜 رسالة المختبر:</strong> «اختلطت بطاقات البيانات بين <strong>الطيور</strong> و<strong>الزواحف</strong>! صَنِّفي كل خاصية علمية في مجموعتها الصحيحة لإعادة توازن جهاز المختبر وفتح الباب الثاني.»</p></div>
+<div class="space-y-4 mb-6">
+${station2Items.map((item,idx)=>{const a=gameState.s2Assignments[item.id];return `
+<div class="bg-slate-900/85 border border-slate-700/80 p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+<div class="flex items-center gap-3"><span class="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 font-bold text-sm flex items-center justify-center shrink-0">${idx+1}</span><p class="font-bold text-slate-100 text-sm sm:text-base">${item.label}</p></div>
+<div class="flex items-center gap-2 shrink-0">
+<button onclick="assignS2('${item.id}','birds')" class="lab-btn flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5 cursor-pointer ${a==='birds'?'border-sky-400 bg-sky-500/25 text-sky-200 shadow-md':'border-slate-700 bg-slate-950/60 hover:border-slate-500 text-slate-400'}"><span>🦅</span><span>الطيور</span></button>
+<button onclick="assignS2('${item.id}','reptiles')" class="lab-btn flex-1 md:flex-initial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm border-2 flex items-center justify-center gap-1.5 cursor-pointer ${a==='reptiles'?'border-emerald-400 bg-emerald-500/25 text-emerald-200 shadow-md':'border-slate-700 bg-slate-950/60 hover:border-slate-500 text-slate-400'}"><span>🐢</span><span>الزواحف</span></button>
+</div></div>`}).join('')}
+</div>
+<div class="flex justify-end pt-2"><button onclick="checkStation2()" class="lab-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-base shadow-lg glow-cyan flex items-center justify-center gap-2 cursor-pointer"><span>🔐</span><span>تأكيد التصنيف وفتح القفل الثاني</span></button></div>`}
+
+function assignS2(id,g){playClickSound();gameState.s2Assignments[id]=g;renderStation2(document.getElementById('station-container'))}
+
+function checkStation2(){
+if(!station2Items.every(i=>gameState.s2Assignments[i.id])){playErrorSound();showFeedbackModal({type:'error',title:'بيانات غير مكتملة!',message:'يرجى تصنيف جميع البطاقات الأربع (إما للطيور أو للزواحف) قبل محاولة فتح القفل.',btnText:'إكمال التصنيف'});return}
+if(station2Items.every(i=>gameState.s2Assignments[i.id]===i.target)){playUnlockSound();const pts=gameState.hintsUsed[2]?80:100;updateScore(pts);
+showFeedbackModal({type:'success',title:'ممتاز! فُتح باب الطيور والزواحف',message:`إبداع علمي! لقد فرّقتِ ببراعة بين <strong>الطيور</strong> (الريش، العظام المجوفة، ثبات الحرارة) و<strong>الزواحف</strong> (الحراشف الجافة، تغير درجة الحرارة).<br><span class="text-emerald-300 font-bold mt-2 inline-block">+${pts} نقطة علمية!</span>`,btnText:'الانتقال إلى المحطة الثالثة ⬅️',onConfirm:()=>{gameState.currentStation=3;updateProgressTracker();renderStation(3)}})}
+else{playErrorSound();showFeedbackModal({type:'error',title:'يوجد خطأ في التصنيف!',message:'تأكدي من الفرق بين غطاء الجسم ودرجة حرارة الجسم لكل من الطيور والزواحف، ثم أعيدي المحاولة.',btnText:'مراجعة الإجابات'})}}
+
+const station3Steps=[
+{id:'step1',title:'بيضة في الماء',desc:'تضع الأنثى البيض المغلف بمادة هلامية في الماء',icon:'🥚',correctPos:1},
+{id:'step2',title:'أبو ذنيبة (يرقة مائية)',desc:'يعيش في الماء ويتنفس بالخياشيم وله ذيل للسباحة',icon:'🐟',correctPos:2},
+{id:'step3',title:'طور النمو (التحول)',desc:'تبدأ الأرجل الخلفية والأمامية بالظهور ويقصر الذيل',icon:'🦎',correctPos:3},
+{id:'step4',title:'ضفدع بالغ على اليابسة',desc:'يتنفس بالرئتين والجلد الرطب ويعيش قرب الماء',icon:'🐸',correctPos:4}];
+const shuffledS3=[station3Steps[2],station3Steps[0],station3Steps[3],station3Steps[1]];
+
+function renderStation3(container){
+container.innerHTML=`
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4 mb-6">
+<div class="flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-2xl">🐸</span><div><span class="text-xs font-bold text-amber-400">المحطة الثالثة • لغز الحياة المزدوجة (التحول)</span><h3 class="text-xl sm:text-2xl font-black text-white">لغز البرمائيات</h3></div></div>
+<button onclick="showHint(3)" class="lab-btn px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"><span>💡</span><span>تلميح علمي</span></button>
+</div>
+<div class="bg-slate-950/70 border-r-4 border-amber-400 p-4 rounded-2xl mb-6"><p class="text-slate-200 text-sm sm:text-base leading-relaxed"><strong class="text-amber-300">📜 رسالة المختبر:</strong> «أنا مخلوق أعيش حياتين: أبدأ صغيراً في الماء بالخياشيم، وأكبر لأعيش على اليابسة بالرئتين والجلد الرطب! اضغطي على مراحل <strong>التحول (دورة حياة الضفدع) بالترتيب الصحيح من 1 إلى 4</strong> لفك شفرة الباب الثالث.»</p></div>
+<div class="bg-slate-900/90 border border-slate-700 p-4 rounded-2xl mb-5">
+<div class="flex items-center justify-between mb-3"><span class="text-xs font-bold text-slate-400">التسلسل الزمني الذي قمتِ بترتيبه:</span><button onclick="clearS3Order()" class="text-xs text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer">إعادة الترتيب ↺</button></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+${[0,1,2,3].map(i=>{const o=station3Steps.find(s=>s.id===gameState.s3Order[i]);return `
+<div class="p-3 rounded-xl border-2 text-center min-h-[82px] flex flex-col items-center justify-center ${o?'border-amber-400 bg-amber-500/15 text-white':'border-dashed border-slate-700 bg-slate-950/50 text-slate-500'}">
+<span class="text-xs font-black px-2 py-0.5 rounded-full bg-slate-800 text-amber-300 mb-1">المرحلة ${i+1}</span>
+${o?`<div class="text-xl">${o.icon}</div><div class="text-xs font-bold mt-0.5">${o.title}</div>`:`<div class="text-xs">اختاري من الأسفل</div>`}</div>`}).join('')}
+</div></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+${shuffledS3.map(step=>{const oi=gameState.s3Order.indexOf(step.id),p=oi!==-1;return `
+<button onclick="pickS3Step('${step.id}')" ${p?'disabled':''} class="lab-btn p-4 rounded-2xl border-2 text-right flex items-center gap-3.5 ${p?'border-slate-800 bg-slate-900/40 opacity-45 cursor-not-allowed':'border-slate-700 bg-slate-900/80 hover:border-amber-400/70 text-white cursor-pointer'}">
+<span class="text-3xl shrink-0">${step.icon}</span><div class="flex-grow"><div class="font-extrabold text-sm sm:text-base text-amber-200">${step.title}</div><div class="text-xs text-slate-300 mt-0.5">${step.desc}</div></div>
+${p?`<span class="w-7 h-7 rounded-full bg-amber-400 text-slate-950 font-black text-sm flex items-center justify-center shrink-0">${oi+1}</span>`:''}</button>`}).join('')}
+</div>
+<div class="flex justify-end pt-2"><button onclick="checkStation3()" class="lab-btn w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-base shadow-lg glow-amber flex items-center justify-center gap-2 cursor-pointer"><span>🔐</span><span>تفعيل تسلسل التحول وفتح القفل الثالث</span></button></div>`}
+
+function pickS3Step(id){if(gameState.s3Order.includes(id)||gameState.s3Order.length>=4)return;playClickSound();gameState.s3Order.push(id);renderStation3(document.getElementById('station-container'))}
+function clearS3Order(){playClickSound();gameState.s3Order=[];renderStation3(document.getElementById('station-container'))}
+
+function checkStation3(){
+if(gameState.s3Order.length<4){playErrorSound();showFeedbackModal({type:'error',title:'التسلسل غير مكتمل!',message:'اختاري جميع المراحل الأربع بالترتيب الصحيح من البداية حتى اكتمال النمو.',btnText:'إكمال الترتيب'});return}
+const exp=['step1','step2','step3','step4'];
+if(gameState.s3Order.every((id,i)=>id===exp[i])){playUnlockSound();const pts=gameState.hintsUsed[3]?80:100;updateScore(pts);
+showFeedbackModal({type:'success',title:'عبقرية! فُتح قفل البرمائيات',message:`أحسنتِ! لقد رتبتِ مراحل <strong>التحول في البرمائيات</strong> بدقة مذهلة. بقي أمامكِ قفل واحد فقط للخروج من المختبر!<br><span class="text-emerald-300 font-bold mt-2 inline-block">+${pts} نقطة علمية!</span>`,btnText:'التوجه للبوابة النهائية (الأسماك) ⬅️',onConfirm:()=>{gameState.currentStation=4;updateProgressTracker();renderStation(4)}})}
+else{playErrorSound();gameState.s3Order=[];renderStation3(document.getElementById('station-container'));showFeedbackModal({type:'error',title:'ترتيب المراحل غير صحيح!',message:'تذكري كيف تبدأ حياة البرمائيات في الماء وكيف تتحول تدريجياً للعيش على اليابسة. أعيدي الترتيب من جديد!',btnText:'إعادة المحاولة'})}}
+
+function renderStation4(container){
+container.innerHTML=`
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/80 pb-4 mb-6">
+<div class="flex items-center gap-3"><span class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-2xl">🦈</span><div><span class="text-xs font-bold text-purple-300">المحطة الرابعة والأخيرة • خزنة الخروج الرئيسية</span><h3 class="text-xl sm:text-2xl font-black text-white">لغز عالم الأسماك (الشفرة السرية)</h3></div></div>
+<button onclick="showHint(4)" class="lab-btn px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"><span>💡</span><span>تلميح علمي</span></button>
+</div>
+<div class="bg-slate-950/70 border-r-4 border-purple-400 p-4 rounded-2xl mb-6"><p class="text-slate-200 text-sm sm:text-base leading-relaxed"><strong class="text-purple-300">🔐 اللغز النهائي لبوابة الخروج:</strong> استنتجي <strong>الرمز السري المكون من 3 أرقام</strong> من خلال حل الألغاز العلمية الثلاثة حول مجموعة <strong>الأسماك</strong> (من اليسار إلى اليمين):</p></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-7 space-y-3">
+<div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-2xl"><div class="text-xs font-extrabold text-purple-300 mb-1">الرقم الأول (الخانة 1):</div><p class="text-sm text-slate-200">تُقسم الأسماك إلى طوائف رئيسية هي: (اللافكية، والغضروفية مثل القرش، والعظمية مثل السلمون). <strong>كم عدد هذه الطوائف؟</strong></p></div>
+<div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-2xl"><div class="text-xs font-extrabold text-purple-300 mb-1">الرقم الثاني (الخانة 2):</div><p class="text-sm text-slate-200">تتنفس الأسماك الأكسجين الذائب في الماء بواسطة: <br><span class="text-slate-300">[ 1: الرئتين ] • [ 2: الخياشيم ] • [ 3: الجلد الجاف ]</span></p></div>
+<div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-2xl"><div class="text-xs font-extrabold text-purple-300 mb-1">الرقم الثالث (الخانة 3):</div><p class="text-sm text-slate-200">من حيث عدد الأنواع في المملكة الحيوانية، ما ترتيب <strong>الأسماك</strong> بين مجموعات الفقاريات الخمس؟ (الأكثر عدداً = <strong>؟</strong>)</p></div>
+</div>
+<div class="lg:col-span-5 bg-slate-950/90 border-2 border-purple-500/40 p-5 rounded-3xl shadow-2xl">
+<div class="text-center text-xs font-bold text-slate-400 mb-2">لوحة فك قفل المختبر</div>
+<div class="bg-slate-900 border border-slate-700 rounded-2xl py-3 px-4 mb-4 flex items-center justify-center gap-3" dir="ltr">
+${[0,1,2].map(i=>`<span class="w-12 h-14 rounded-xl bg-slate-950 border-2 ${gameState.s4Code[i]?'border-emerald-400 text-emerald-300':'border-slate-800 text-slate-600'} flex items-center justify-center text-2xl font-black">${gameState.s4Code[i]||'•'}</span>`).join('')}
+</div>
+<div class="grid grid-cols-3 gap-2 mb-3" dir="ltr">
+${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="pressKeypad('${n}')" class="lab-btn py-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-purple-600 text-white font-black text-lg border border-slate-700 cursor-pointer">${n}</button>`).join('')}
+<button onclick="clearKeypad()" class="lab-btn py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs border border-rose-500/30 cursor-pointer">مسح</button>
+<button onclick="pressKeypad('0')" class="lab-btn py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-lg border border-slate-700 cursor-pointer">0</button>
+<button onclick="backspaceKeypad()" class="lab-btn py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm border border-slate-700 cursor-pointer">⌫</button>
+</div>
+<button onclick="checkStation4()" class="lab-btn w-full py-3.5 rounded-2xl bg-gradient-to-l from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-base shadow-lg glow-emerald flex items-center justify-center gap-2 cursor-pointer"><span>🚪</span><span>افتحي بوابة الخروج!</span></button>
+</div></div>`}
+
+function pressKeypad(d){if(gameState.s4Code.length>=3)return;playKeypadBeep();gameState.s4Code+=d;renderStation4(document.getElementById('station-container'))}
+function clearKeypad(){playClickSound();gameState.s4Code='';renderStation4(document.getElementById('station-container'))}
+function backspaceKeypad(){playClickSound();gameState.s4Code=gameState.s4Code.slice(0,-1);renderStation4(document.getElementById('station-container'))}
+
+function checkStation4(){
+if(gameState.s4Code==='321'){
+clearInterval(gameState.timerInterval);const pts=gameState.hintsUsed[4]?80:100;updateScore(pts);playVictoryFanfare();
+document.getElementById('cert-student-name').textContent=gameState.studentName;
+document.getElementById('cert-time').textContent=formatTime(gameState.secondsElapsed);
+document.getElementById('cert-score').textContent=`${gameState.score} نقطة`;
+document.getElementById('screen-game').classList.add('hidden');document.getElementById('screen-game').classList.remove('flex');
+document.getElementById('screen-victory').classList.remove('hidden');
+triggerLabDoorsOpen()}
+else{playErrorSound();gameState.s4Code='';renderStation4(document.getElementById('station-container'));
+showFeedbackModal({type:'error',title:'الرمز السري خاطئ!',message:'صوت إنذار الخزنة! تأكدي من الأرقام الثلاثة بالترتيب:<br>1) عدد طوائف الأسماك<br>2) رقم عضو التنفس (الخياشيم)<br>3) ترتيب الأسماك من حيث الكثرة بين الفقاريات.',btnText:'إعادة إدخال الرمز'})}}
+</script>
+</body>
+</html>
